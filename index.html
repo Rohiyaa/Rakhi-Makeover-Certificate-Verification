@@ -775,82 +775,6 @@
       color: var(--revoked-fg);
     }
 
-    /* Shareable URL bar */
-    .share-bar {
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 10px 10px 14px;
-      border-radius: var(--radius-sm);
-      background: rgba(23, 21, 18, 0.05);
-      border: 1px solid rgba(146, 113, 37, 0.22);
-    }
-
-    .share-url-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 0;
-      color: var(--ink-muted);
-    }
-
-    .share-url-wrap svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      color: var(--gold-deep);
-    }
-
-    .share-url-text {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: #3d362c;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .copy-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      min-height: 36px;
-      border-radius: 8px;
-      border: 1px solid rgba(146, 113, 37, 0.35);
-      background: #fffdf7;
-      color: var(--ink-dark);
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-    }
-
-    .copy-link-btn:hover {
-      background: #f5ebd1;
-      border-color: var(--gold-deep);
-    }
-
-    .copy-link-btn.is-copied {
-      background: var(--verified-bg);
-      border-color: var(--verified-border);
-      color: var(--verified-fg);
-    }
-
-    .copy-link-btn:focus-visible {
-      outline: 2px solid var(--gold-deep);
-      outline-offset: 2px;
-    }
-
-    .copy-link-btn svg {
-      width: 14px;
-      height: 14px;
-    }
-
     /* Card Bottom Meta & Actions */
     .cert-footer {
       margin-top: 22px;
@@ -1151,16 +1075,6 @@
         grid-template-columns: 1fr;
       }
 
-      .share-bar {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px 12px;
-      }
-
-      .copy-link-btn {
-        justify-content: center;
-      }
-
       .cert-footer {
         flex-direction: column;
         align-items: stretch;
@@ -1224,7 +1138,6 @@
       }
       .search-section,
       .trust-strip,
-      .share-bar,
       .card-actions,
       .site-footer {
         display: none !important;
@@ -1390,9 +1303,6 @@
         calendarCheck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`,
         award: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
         idCard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>`,
-        link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
-        copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
-        check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
         printer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>`,
         arrowLeft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>`,
         arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
@@ -1818,7 +1728,6 @@
           : "Not specified";
         const durationMuted = !(student.duration && String(student.duration).trim());
 
-        const directUrl = buildDirectUrl(student.id);
         const checkedDate = new Date().toLocaleDateString("en-IN", {
           day: "2-digit",
           month: "short",
@@ -1917,17 +1826,6 @@
                   </div>
                 </dl>
 
-                <div class="share-bar">
-                  <div class="share-url-wrap">
-                    ${ICONS.link}
-                    <span class="share-url-text" title="${escapeHtml(directUrl)}">${escapeHtml(directUrl)}</span>
-                  </div>
-                  <button type="button" class="copy-link-btn" id="copyLinkBtn" data-url="${escapeHtml(directUrl)}">
-                    ${ICONS.copy}
-                    <span>Copy Link</span>
-                  </button>
-                </div>
-
                 <div class="cert-footer">
                   <span class="checked-note">
                     ${ICONS.shieldCheck}
@@ -1948,40 +1846,6 @@
             </div>
           </article>
         `;
-
-        const copyBtn = document.getElementById("copyLinkBtn");
-        let copyResetTimer = null;
-        copyBtn.addEventListener("click", async () => {
-          const urlToCopy = copyBtn.getAttribute("data-url");
-          let ok = false;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            try {
-              await navigator.clipboard.writeText(urlToCopy);
-              ok = true;
-            } catch (_) {}
-          }
-          if (!ok) {
-            try {
-              const ta = document.createElement("textarea");
-              ta.value = urlToCopy;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              ok = document.execCommand("copy");
-              ta.remove();
-            } catch (_) {}
-          }
-          if (ok) {
-            copyBtn.classList.add("is-copied");
-            copyBtn.innerHTML = `${ICONS.check}<span>Copied!</span>`;
-            clearTimeout(copyResetTimer);
-            copyResetTimer = setTimeout(() => {
-              copyBtn.classList.remove("is-copied");
-              copyBtn.innerHTML = `${ICONS.copy}<span>Copy Link</span>`;
-            }, 2200);
-          }
-        });
 
         document.getElementById("verifyAnotherBtn").addEventListener("click", () => {
           resetPortal();
