@@ -120,8 +120,8 @@ def make_brand_qr(
 
 if __name__ == "__main__":
     output = make_brand_qr(
-        verify_url="https://rohiyaa.tech/verify/RM-2026-0716",
-        cert_id="RM-2026-0716",
+        verify_url="https://rohiyaa.github.io/Rakhi-Makeover-Certificate-Verification/?id=RM-2026-006",
+        cert_id="RM-2026-006",
         emblem_path="r_emblem.png",
         out_path="rakhi_makeover_qr_RM-2026-0716.png",
         qr_color_hex="#c69c53",
