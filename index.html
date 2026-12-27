@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e0d0b" />
+  <meta name="description" content="Official Certificate Verification Portal for Rakhi's Makeover. Verify student certificates instantly by ID or QR code." />
+  <meta property="og:title" content="Certificate Verification — Rakhi's Makeover" />
+  <meta property="og:description" content="Verify official student certificates issued by Rakhi's Makeover." />
+  <meta property="og:type" content="website" />
+  <title>Certificate Verification — Rakhi's Makeover</title>
+  <link id="faviconLink" rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0e0d0b;
+      --bg-surface: #171512;
+      --bg-surface-elevated: #1e1b16;
+      --ivory: #faf6ec;
+      --ivory-soft: #f2ecde;
+      --gold: #c6a24c;
+      --gold-bright: #e0c377;
+      --gold-deep: #927125;
+      --gold-line: rgba(198, 162, 76, 0.3);
+      --gold-line-soft: rgba(198, 162, 76, 0.16);
+      --ink-dark: #181818;
+      --ink-muted: #615849;
+      --ink-light: #faf6ec;
+      --ink-light-muted: #b8ad98;
+
+      --verified-fg: #145a35;
+      --verified-accent: #1e824c;
+      --verified-bg: #eaf6ee;
+      --verified-border: #9fd4b4;
+
+      --pending-fg: #82530d;
+      --pending-accent: #b57b17;
+      --pending-bg: #fbf2dd;
+      --pending-border: #e4c47a;
+
+      --revoked-fg: #871d2c;
+      --revoked-accent: #b2263b;
+      --revoked-bg: #fbecef;
+      --revoked-border: #e2aeb7;
+
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 28px 70px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(198, 162, 76, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(198, 162, 76, 0.16), transparent 65%),
+        radial-gradient(circle at 85% 90%, rgba(198, 162, 76, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(198, 162, 76, 0.05), transparent 45%),
+        var(--bg-obsidian);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.5;
+    }
+
+    .page-frame {
+      flex: 1;
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 28px 20px 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      gap: 10px;
+      padding: 4px 12px;
+      border-radius: 16px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .brand-link:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .brand-link:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 6px;
+    }
+
+    .emblem-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(145deg, var(--gold-bright), var(--gold-deep) 55%, var(--gold-bright));
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 28px rgba(198, 162, 76, 0.16);
+      display: grid;
+      place-items: center;
+    }
+
+    .emblem-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #171717;
+      border: 2px solid #0e0d0b;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #fff8e8 0%, #ead8aa 60%, #c6a24c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: min(260px, 72vw);
+      margin: 2px auto 0;
+      color: var(--gold);
+    }
+
+    .brand-divider::before,
+    .brand-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-light-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Search Box */
+    .search-section {
+      margin-bottom: 22px;
+    }
+
+    .search-form {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 7px 7px 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(30, 27, 22, 0.96), rgba(22, 20, 16, 0.98));
+      border: 1px solid rgba(198, 162, 76, 0.34);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 248, 232, 0.05);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-form:focus-within {
+      border-color: var(--gold-bright);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.48),
+        0 0 0 3px rgba(198, 162, 76, 0.18);
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ivory);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      padding: 10px 4px;
+    }
+
+    .search-input::placeholder {
+      font-family: var(--font-sans);
+      color: #8f8573;
+      letter-spacing: 0;
+      font-size: 0.9rem;
+    }
+
+    .clear-btn {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(250, 246, 236, 0.08);
+      color: var(--ink-light-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .clear-btn:hover {
+      background: rgba(250, 246, 236, 0.16);
+      color: var(--ivory);
+    }
+
+    .clear-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .clear-btn[hidden] {
+      display: none;
+    }
+
+    .verify-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      min-height: 44px;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 58%, #b38d39 100%);
+      color: #151412;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(198, 162, 76, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .verify-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(198, 162, 76, 0.34);
+    }
+
+    .verify-btn:active {
+      transform: translateY(0);
+    }
+
+    .verify-btn:focus-visible {
+      outline: 2px solid var(--ivory);
+      outline-offset: 2px;
+    }
+
+    .verify-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .search-hint {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-light-muted);
+    }
+
+    .search-hint code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      background: rgba(198, 162, 76, 0.1);
+      border: 1px solid rgba(198, 162, 76, 0.2);
+      padding: 1px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    /* Trust Strip (shown on idle landing view) */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .trust-item {
+      padding: 18px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(24, 22, 18, 0.85), rgba(18, 17, 14, 0.9));
+      border: 1px solid var(--gold-line-soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(198, 162, 76, 0.12);
+      border: 1px solid rgba(198, 162, 76, 0.26);
+      color: var(--gold-bright);
+    }
+
+    .trust-icon-wrap svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .trust-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin: 0;
+    }
+
+    .trust-desc {
+      font-size: 0.75rem;
+      color: var(--ink-light-muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Result Container */
+    .result-area {
+      min-height: 120px;
+    }
+
+    .state-card {
+      padding: 36px 26px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(26, 23, 19, 0.95), rgba(19, 17, 14, 0.98));
+      border: 1px solid var(--gold-line);
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      animation: cardIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(198, 162, 76, 0.2);
+      border-top-color: var(--gold-bright);
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes sealPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.75);
+      }
+      70% {
+        transform: scale(1.06);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Ivory Official Certificate Slip */
+    .cert-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 50% 0%, #fffdf7 0%, var(--ivory) 55%, var(--ivory-soft) 100%);
+      color: var(--ink-dark);
+      padding: 12px;
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(198, 162, 76, 0.45);
+      overflow: hidden;
+      animation: cardIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .cert-inner {
+      position: relative;
+      border: 1.5px solid rgba(198, 162, 76, 0.65);
+      border-radius: 13px;
+      padding: 26px 28px 22px;
+      overflow: hidden;
+    }
+
+    .cert-inner::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(198, 162, 76, 0.28);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    .cert-watermark {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 340px;
+      height: 340px;
+      transform: translate(-50%, -50%);
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--gold-deep);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .corner-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+    .corner-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+    .corner-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+    .corner-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+    .cert-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Status Hero */
+    .status-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .seal-badge {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      animation: sealPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+    }
+
+    .seal-badge::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px dashed currentColor;
+      opacity: 0.35;
+    }
+
+    .seal-badge svg {
+      width: 31px;
+      height: 31px;
+    }
+
+    .tone-verified .seal-badge {
+      color: var(--verified-accent);
+      background: var(--verified-bg);
+      border: 2px solid var(--verified-border);
+      box-shadow: 0 8px 22px rgba(30, 130, 76, 0.16);
+    }
+
+    .tone-pending .seal-badge {
+      color: var(--pending-accent);
+      background: var(--pending-bg);
+      border: 2px solid var(--pending-border);
+      box-shadow: 0 8px 22px rgba(181, 123, 23, 0.16);
+    }
+
+    .tone-revoked .seal-badge {
+      color: var(--revoked-accent);
+      background: var(--revoked-bg);
+      border: 2px solid var(--revoked-border);
+      box-shadow: 0 8px 22px rgba(178, 38, 59, 0.16);
+    }
+
+    .tone-neutral .seal-badge {
+      color: var(--gold-deep);
+      background: #f5ebd1;
+      border: 2px solid #dfc278;
+    }
+
+    .status-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .status-pill svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .tone-verified .status-pill-primary {
+      color: var(--verified-fg);
+      background: var(--verified-bg);
+      border-color: var(--verified-border);
+    }
+
+    .tone-pending .status-pill-primary {
+      color: var(--pending-fg);
+      background: var(--pending-bg);
+      border-color: var(--pending-border);
+    }
+
+    .tone-revoked .status-pill-primary {
+      color: var(--revoked-fg);
+      background: var(--revoked-bg);
+      border-color: var(--revoked-border);
+    }
+
+    .tone-neutral .status-pill-primary {
+      color: var(--gold-deep);
+      background: #f5ebd1;
+      border-color: #dec072;
+    }
+
+    .status-pill-registry {
+      color: var(--verified-fg);
+      background: rgba(234, 246, 238, 0.75);
+      border-color: rgba(159, 212, 180, 0.85);
+      letter-spacing: 0.04em;
+      text-transform: none;
+      font-weight: 600;
+    }
+
+    .status-heading {
+      margin: 2px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-dark);
+    }
+
+    .status-desc {
+      margin: 0;
+      max-width: 480px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Gold ornament rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 15px 0;
+      color: var(--gold);
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(146, 113, 37, 0.38), transparent);
+    }
+
+    /* Recipient Header */
+    .recipient-block {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .recipient-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 4px;
+    }
+
+    .recipient-name {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 5.5vw, 2.75rem);
+      font-weight: 700;
+      color: #141311;
+      line-height: 1.12;
+      word-break: break-word;
+    }
+
+    .cert-id-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #171512;
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(198, 162, 76, 0.45);
+    }
+
+    .cert-id-badge svg {
+      width: 15px;
+      height: 15px;
+      color: var(--gold);
+    }
+
+    /* Details Grid */
+    .details-grid {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(146, 113, 37, 0.18);
+    }
+
+    .detail-item.span-full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(198, 162, 76, 0.15);
+      border: 1px solid rgba(198, 162, 76, 0.32);
+      color: var(--gold-deep);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .detail-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .detail-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .detail-label {
+      margin: 0 0 2px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .detail-value {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      word-break: break-word;
+    }
+
+    .detail-value.is-muted {
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .detail-value.is-verified {
+      color: var(--verified-fg);
+    }
+
+    .detail-value.is-pending {
+      color: var(--pending-fg);
+    }
+
+    .detail-value.is-revoked {
+      color: var(--revoked-fg);
+    }
+
+    /* Shareable URL bar */
+    .share-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 10px 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(23, 21, 18, 0.05);
+      border: 1px solid rgba(146, 113, 37, 0.22);
+    }
+
+    .share-url-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      color: var(--ink-muted);
+    }
+
+    .share-url-wrap svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--gold-deep);
+    }
+
+    .share-url-text {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #3d362c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(146, 113, 37, 0.35);
+      background: #fffdf7;
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .copy-link-btn:hover {
+      background: #f5ebd1;
+      border-color: var(--gold-deep);
+    }
+
+    .copy-link-btn.is-copied {
+      background: var(--verified-bg);
+      border-color: var(--verified-border);
+      color: var(--verified-fg);
+    }
+
+    .copy-link-btn:focus-visible {
+      outline: 2px solid var(--gold-deep);
+      outline-offset: 2px;
+    }
+
+    .copy-link-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Card Bottom Meta & Actions */
+    .cert-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(146, 113, 37, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .checked-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .checked-note svg {
+      width: 14px;
+      height: 14px;
+      color: var(--gold-deep);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      min-height: 38px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .action-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .action-btn-secondary {
+      background: transparent;
+      color: var(--ink-dark);
+      border: 1px solid rgba(24, 24, 24, 0.22);
+    }
+
+    .action-btn-secondary:hover {
+      background: rgba(24, 24, 24, 0.06);
+      border-color: rgba(24, 24, 24, 0.36);
+    }
+
+    .action-btn-primary {
+      background: #171512;
+      color: var(--gold-bright);
+      border: 1px solid #171512;
+    }
+
+    .action-btn-primary:hover {
+      background: #26221c;
+      transform: translateY(-1px);
+    }
+
+    .action-btn:focus-visible {
+      outline: 2px solid var(--gold-deep);
+      outline-offset: 2px;
+    }
+
+    /* Multi-match results list */
+    .matches-card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(26, 23, 19, 0.96), rgba(19, 17, 14, 0.98));
+      border: 1px solid var(--gold-line);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      animation: cardIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .matches-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .matches-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .matches-count {
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .matches-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .match-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(250, 246, 236, 0.04);
+      border: 1px solid rgba(198, 162, 76, 0.22);
+      color: var(--ivory);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .match-item-btn:hover {
+      background: rgba(198, 162, 76, 0.1);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .match-item-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .match-meta {
+      min-width: 0;
+    }
+
+    .match-name {
+      display: block;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ivory);
+    }
+
+    .match-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: var(--ink-light-muted);
+    }
+
+    .match-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .match-id {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      background: rgba(198, 162, 76, 0.12);
+      border: 1px solid rgba(198, 162, 76, 0.28);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .match-arrow {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
+    }
+
+    /* Not Found / Error Card */
+    .not-found-query {
+      display: inline-block;
+      margin: 6px 0 12px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(178, 38, 59, 0.08);
+      border: 1px solid rgba(178, 38, 59, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--revoked-fg);
+      word-break: break-all;
+    }
+
+    .state-dark-heading {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .state-dark-text {
+      margin: 0 auto 18px;
+      max-width: 440px;
+      font-size: 0.9rem;
+      color: var(--ink-light-muted);
+      line-height: 1.55;
+    }
+
+    .state-dark-text code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 20px 16px 28px;
+      color: #8f8573;
+      font-size: 0.78rem;
+      border-top: 1px solid rgba(198, 162, 76, 0.12);
+    }
+
+    .site-footer strong {
+      color: var(--ink-light-muted);
+      font-weight: 600;
+    }
+
+    .site-footer p {
+      margin: 3px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .page-frame {
+        padding: 28px 14px 28px;
+      }
+
+      .emblem-ring {
+        width: 82px;
+        height: 82px;
+      }
+
+      .search-form {
+        padding: 6px 6px 6px 12px;
+        gap: 6px;
+      }
+
+      .search-input {
+        font-size: 0.88rem;
+      }
+
+      .verify-btn {
+        padding: 10px 14px;
+        font-size: 0.84rem;
+      }
+
+      .verify-btn-label {
+        display: none;
+      }
+
+      .verify-btn.has-text .verify-btn-label {
+        display: inline;
+      }
+
+      .search-input::placeholder {
+        font-size: 0.84rem;
+      }
+
+      .trust-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .trust-item {
+        flex-direction: row;
+        text-align: left;
+        padding: 14px 16px;
+        gap: 14px;
+      }
+
+      .cert-inner {
+        padding: 26px 18px 22px;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .share-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+      }
+
+      .copy-link-btn {
+        justify-content: center;
+      }
+
+      .cert-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .checked-note {
+        justify-content: center;
+      }
+
+      .card-actions {
+        justify-content: center;
+      }
+
+      .action-btn {
+        flex: 1;
+      }
+
+      .match-item-btn {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Print styling — clean official verification printout */
+    @media print {
+      @page {
+        margin: 14mm;
+      }
+      body {
+        background: #fff !important;
+        color: #181818 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page-frame {
+        max-width: 100%;
+        padding: 0;
+      }
+      .brand-header {
+        margin-bottom: 18px;
+      }
+      .brand-title {
+        background: none !important;
+        color: #181818 !important;
+      }
+      .brand-subtitle, .eyebrow {
+        color: #615849 !important;
+      }
+      .emblem-ring {
+        width: 72px;
+        height: 72px;
+        box-shadow: none !important;
+      }
+      .search-section,
+      .trust-strip,
+      .share-bar,
+      .card-actions,
+      .site-footer {
+        display: none !important;
+      }
+      .cert-card {
+        box-shadow: none !important;
+        border: 1px solid #c6a24c !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <header class="brand-header">
+      <a href="./" id="brandHome" class="brand-link" aria-label="Rakhi's Makeover Certificate Verification Home">
+        <div class="emblem-ring">
+          <img id="brandEmblem" class="emblem-img" src="assets/emblem.png" alt="Rakhi's Makeover Crest" width="96" height="96" />
+        </div>
+        <span class="eyebrow">Official Registry</span>
+        <h1 class="brand-title">Rakhi's Makeover</h1>
+        <div class="brand-divider" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+            <path d="M6 0L7.8 4.2L12 6L7.8 7.8L6 12L4.2 7.8L0 6L4.2 4.2L6 0Z" />
+          </svg>
+        </div>
+        <p class="brand-subtitle">Certificate Verification Portal</p>
+      </a>
+    </header>
+
+    <main>
+      <section class="search-section" aria-label="Certificate Lookup">
+        <form id="searchForm" class="search-form" role="search" novalidate>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <label for="certInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">Certificate ID or Student Name</label>
+          <input
+            id="certInput"
+            class="search-input"
+            type="text"
+            placeholder="Certificate ID (e.g. RM-2026-001)"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+          <button type="button" id="clearBtn" class="clear-btn" aria-label="Clear search" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+          <button type="submit" class="verify-btn has-text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span class="verify-btn-label">Verify</span>
+          </button>
+        </form>
+        <p class="search-hint">
+          Enter the unique ID printed on the certificate (such as <code>RM-2026-001</code>) or a student's name.
+        </p>
+      </section>
+
+      <section id="resultArea" class="result-area" aria-live="polite" aria-atomic="true">
+        <div class="trust-strip" id="idleState">
+          <div class="trust-item">
+            <div class="trust-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="trust-title">Authentic Records</h2>
+              <p class="trust-desc">Checked directly against official academy data</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M14 14h3v3h-3z"></path>
+                <path d="M20 14v3"></path>
+                <path d="M14 20h7"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="trust-title">Direct QR Links</h2>
+              <p class="trust-desc">Every certificate opens via its unique URL</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <path d="m9 11 3 3L22 4"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="trust-title">Instant Status</h2>
+              <p class="trust-desc">Real-time view of course & issuance status</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="footerYear">2026</span> <strong>Rakhi's Makeover</strong> &middot; Official Certificate Verification Portal</p>
+    <p>All credentials displayed here are verified against the academy's published registry.</p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Capture the app root BEFORE any history.replaceState alters window.location.
+      const APP_BASE = new URL("./", window.location.href).href;
+      const APP_BASE_URL = new URL(APP_BASE);
+      const BASE_PATH = APP_BASE_URL.pathname.endsWith("/")
+        ? APP_BASE_URL.pathname
+        : APP_BASE_URL.pathname + "/";
+      const DATA_URL = new URL("students.json", APP_BASE).href;
+      const EMBLEM_URL = new URL("assets/emblem.png", APP_BASE).href;
+      const WATERMARK_URL = new URL("assets/watermark.png", APP_BASE).href;
+      const FAVICON_URL = new URL("assets/favicon.png", APP_BASE).href;
+
+      // Pin asset URLs to APP_BASE so deep routes (/verify/RM-2026-001) never break images.
+      const brandEmblem = document.getElementById("brandEmblem");
+      const brandHome = document.getElementById("brandHome");
+      const faviconLink = document.getElementById("faviconLink");
+      if (brandEmblem) brandEmblem.src = EMBLEM_URL;
+      if (brandHome) brandHome.href = APP_BASE;
+      if (faviconLink) faviconLink.href = FAVICON_URL;
+      document.getElementById("footerYear").textContent = String(new Date().getFullYear());
+
+      const searchForm = document.getElementById("searchForm");
+      const certInput = document.getElementById("certInput");
+      const clearBtn = document.getElementById("clearBtn");
+      const resultArea = document.getElementById("resultArea");
+      const idleTemplate = document.getElementById("idleState").outerHTML;
+
+      let studentsCache = null;
+      let loadPromise = null;
+
+      // Inline SVG icon library (zero external icon CDN needed)
+      const ICONS = {
+        badgeCheck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+        shieldCheck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+        shieldAlert: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>`,
+        shieldX: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg>`,
+        checkCircle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
+        clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+        graduationCap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+        calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
+        calendarCheck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`,
+        award: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+        idCard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>`,
+        link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+        copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+        check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+        printer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>`,
+        arrowLeft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>`,
+        arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+        searchX: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`
+      };
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeId(value) {
+        return String(value ?? "")
+          .trim()
+          .replace(/^#/, "")
+          .replace(/\s+/g, "")
+          .toUpperCase();
+      }
+
+      function getCertDateRaw(student) {
+        if (!student || typeof student !== "object") return "";
+        const val = student["certification date"] ?? student.certification_date ?? student.end_date ?? "";
+        return typeof val === "string" ? val.trim() : "";
+      }
+
+      function parseLocalDate(dateStr) {
+        if (!dateStr || typeof dateStr !== "string") return null;
+        const trimmed = dateStr.trim();
+
+        // DD-MM-YYYY (e.g. 30-12-2026)
+        let match = /^(\d{2})-(\d{2})-(\d{4})$/.exec(trimmed);
+        if (match) {
+          const day = Number(match[1]);
+          const month = Number(match[2]);
+          const year = Number(match[3]);
+          const d = new Date(year, month - 1, day);
+          if (d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day) {
+            return d;
+          }
+          return null;
+        }
+
+        // YYYY-MM-DD (e.g. 2026-12-30)
+        match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+        if (match) {
+          const year = Number(match[1]);
+          const month = Number(match[2]);
+          const day = Number(match[3]);
+          const d = new Date(year, month - 1, day);
+          if (d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day) {
+            return d;
+          }
+          return null;
+        }
+
+        return null;
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr || typeof dateStr !== "string") return null;
+        const trimmed = dateStr.trim();
+        if (!trimmed) return null;
+        const date = parseLocalDate(trimmed);
+        if (!date) return trimmed;
+        return date.toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function getStatusMeta(studentOrStatus) {
+        const isRecord = studentOrStatus && typeof studentOrStatus === "object";
+        const rawStatus = isRecord ? studentOrStatus.status : studentOrStatus;
+        const rawKey = String(rawStatus ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+        const certDateRaw = isRecord ? getCertDateRaw(studentOrStatus) : "";
+        const certDateObj = parseLocalDate(certDateRaw);
+        const certDateFmt = formatDate(certDateRaw);
+
+        // Always respect explicit revocation/suspension flags if set on a record.
+        if (["revoked", "cancelled", "canceled", "invalid", "suspended", "expired"].includes(rawKey)) {
+          const pretty = rawKey.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+          return {
+            tone: "revoked",
+            pill: pretty,
+            heading: "Certificate " + pretty,
+            description: "This credential is flagged as " + pretty.toLowerCase() + " in the official Rakhi's Makeover registry and is not currently valid.",
+            label: pretty,
+            sealIcon: ICONS.shieldX,
+            pillIcon: ICONS.shieldX,
+            detailIcon: ICONS.shieldX,
+            showRegistryChip: false,
+            recipientLabel: "Record Holder"
+          };
+        }
+
+        // Derive Pending vs Completed automatically from the certification date (local calendar day).
+        let key = rawKey;
+        if (certDateObj) {
+          const now = new Date();
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          key = today.getTime() >= certDateObj.getTime() ? "completed" : "pending";
+        }
+
+        if (["verified", "issued", "completed", "complete", "active", "valid"].includes(key)) {
+          return {
+            tone: "verified",
+            pill: key === "completed" || key === "complete" ? "Completed" : "Verified",
+            heading: key === "completed" || key === "complete" ? "Certificate Completed" : "Certificate Verified",
+            description: certDateFmt
+              ? "This certificate was completed on " + certDateFmt + " and is verified in the official Rakhi's Makeover registry."
+              : "This certificate is authentic and verified in the official Rakhi's Makeover registry.",
+            label: key === "completed" || key === "complete" ? "Completed" : key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+            sealIcon: ICONS.badgeCheck,
+            pillIcon: ICONS.checkCircle,
+            detailIcon: ICONS.badgeCheck,
+            showRegistryChip: true,
+            recipientLabel: "Awarded To"
+          };
+        }
+
+        if (["pending", "in_progress", "ongoing", "enrolled", "processing"].includes(key)) {
+          const pretty = key === "pending" ? "Pending" : key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+          return {
+            tone: "pending",
+            pill: pretty,
+            heading: "Certificate Pending",
+            description: certDateFmt
+              ? "This student record is listed in the official Rakhi's Makeover registry. Certification is scheduled for " + certDateFmt + "."
+              : "This student record exists in the official Rakhi's Makeover registry. Final certification is currently pending.",
+            label: pretty,
+            sealIcon: ICONS.clock,
+            pillIcon: ICONS.clock,
+            detailIcon: ICONS.clock,
+            showRegistryChip: true,
+            recipientLabel: "Registered Student"
+          };
+        }
+
+        const fallbackLabel = String(rawStatus || "Registered").trim();
+        return {
+          tone: "neutral",
+          pill: fallbackLabel,
+          heading: "Official Record Found",
+          description: "This record is listed in the official Rakhi's Makeover registry.",
+          label: fallbackLabel.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+          sealIcon: ICONS.shieldCheck,
+          pillIcon: ICONS.shieldCheck,
+          detailIcon: ICONS.shieldCheck,
+          showRegistryChip: true,
+          recipientLabel: "Student Name"
+        };
+      }
+
+      async function loadStudents() {
+        if (studentsCache) return studentsCache;
+        if (!loadPromise) {
+          loadPromise = (async () => {
+            const response = await fetch(DATA_URL, { cache: "no-cache" });
+            if (!response.ok) {
+              throw new Error("HTTP " + response.status);
+            }
+            const data = await response.json();
+            const list = Array.isArray(data) ? data : (Array.isArray(data.students) ? data.students : []);
+            studentsCache = list.filter((item) => item && item.id);
+            return studentsCache;
+          })().catch((err) => {
+            loadPromise = null;
+            throw err;
+          });
+        }
+        return loadPromise;
+      }
+
+      function buildDirectUrl(certId) {
+        return new URL("?id=" + encodeURIComponent(certId), APP_BASE).href;
+      }
+
+      function safeRestorePath(rawPath) {
+        if (!rawPath || typeof rawPath !== "string") return null;
+        if (!rawPath.startsWith("/") || rawPath.startsWith("//")) return null;
+        return rawPath;
+      }
+
+      function pathMatchesCert(rawPath, certId) {
+        if (!rawPath || !certId) return false;
+        const clean = rawPath.split(/[?#]/)[0].replace(/\/+$/, "");
+        const last = clean.split("/").filter(Boolean).pop() || "";
+        try {
+          return normalizeId(decodeURIComponent(last)) === normalizeId(certId);
+        } catch (_) {
+          return normalizeId(last) === normalizeId(certId);
+        }
+      }
+
+      function extractRouteCert() {
+        // 1. Restore original path if redirected through a static <ID>/index.html stub or 404.html
+        let redirectedPath = null;
+        try {
+          redirectedPath = safeRestorePath(sessionStorage.getItem("rm_redirect_path"));
+          sessionStorage.removeItem("rm_redirect_path");
+          sessionStorage.removeItem("rm_404_last_redirect");
+        } catch (_) {}
+
+        const url = new URL(window.location.href);
+        const queryCert = url.searchParams.get("cert") || url.searchParams.get("id");
+        const isFrom404 = url.searchParams.has("__rm_fallback");
+        const isFromStub = Boolean(redirectedPath && queryCert && pathMatchesCert(redirectedPath, queryCert));
+
+        if (isFrom404 || isFromStub) {
+          // Clean up temporary redirect flags and restore the clean direct URL.
+          if (redirectedPath) {
+            try {
+              window.history.replaceState({ certId: queryCert || "" }, "", redirectedPath);
+            } catch (_) {}
+          } else if (queryCert) {
+            const cleanUrl = new URL(encodeURIComponent(queryCert), APP_BASE);
+            try {
+              window.history.replaceState({ certId: queryCert }, "", cleanUrl.pathname);
+            } catch (_) {}
+          } else {
+            try {
+              window.history.replaceState({}, "", BASE_PATH);
+            } catch (_) {}
+          }
+          if (queryCert) return { cert: queryCert.trim(), source: "path" };
+        }
+
+        // 2. Direct query parameter: ?id=RM-2026-001 or ?cert=RM-2026-001 (always HTTP 200 on static hosts)
+        if (queryCert) return { cert: queryCert.trim(), source: "query" };
+
+        // 3. Direct pathname relative to APP_BASE: /RM-2026-001 or /verify/RM-2026-001
+        const currentPath = window.location.pathname || "/";
+        if (currentPath.startsWith(BASE_PATH) && currentPath.length > BASE_PATH.length) {
+          const remainder = currentPath.slice(BASE_PATH.length).replace(/\/+$/, "");
+          const parts = remainder.split("/").filter(Boolean);
+          const last = parts[parts.length - 1] || "";
+          if (last && last.toLowerCase() !== "index.html" && last.toLowerCase() !== "404.html") {
+            try {
+              return { cert: decodeURIComponent(last).trim(), source: "path" };
+            } catch (_) {
+              return { cert: last.trim(), source: "path" };
+            }
+          }
+        }
+
+        // 4. Hash route fallback: #RM-2026-001
+        const hash = (window.location.hash || "").replace(/^#\/?/, "").trim();
+        if (hash) {
+          try {
+            return { cert: decodeURIComponent(hash), source: "hash" };
+          } catch (_) {
+            return { cert: hash, source: "hash" };
+          }
+        }
+
+        return { cert: "", source: "none" };
+      }
+
+      function updateUrl(certId, mode) {
+        try {
+          const nextHref = certId ? buildDirectUrl(certId) : APP_BASE;
+          const nextUrl = new URL(nextHref);
+          const target = nextUrl.pathname + nextUrl.search;
+          if (mode === "push") {
+            if (window.location.pathname + window.location.search !== target) {
+              window.history.pushState({ certId: certId || "" }, "", target);
+            }
+          } else if (mode === "replace") {
+            window.history.replaceState({ certId: certId || "" }, "", target);
+          }
+        } catch (_) {
+          // Ignore History API errors on restricted origins (e.g. file://).
+        }
+      }
+
+      function syncClearBtn() {
+        clearBtn.hidden = certInput.value.trim().length === 0;
+      }
+
+      function setDocumentTitle(subtitle) {
+        document.title = subtitle
+          ? subtitle + " — Rakhi's Makeover"
+          : "Certificate Verification — Rakhi's Makeover";
+      }
+
+      function showIdle() {
+        setDocumentTitle("");
+        resultArea.innerHTML = idleTemplate;
+      }
+
+      function showLoading() {
+        resultArea.innerHTML = `
+          <div class="state-card" role="status">
+            <div class="spinner" aria-hidden="true"></div>
+            <h2 class="state-dark-heading">Verifying Certificate</h2>
+            <p class="state-dark-text" style="margin-bottom:0;">Checking the official Rakhi's Makeover registry…</p>
+          </div>
+        `;
+      }
+
+      function showError(message) {
+        setDocumentTitle("Verification Error");
+        const isFileProtocol = window.location.protocol === "file:";
+        const extraHint = isFileProtocol
+          ? `<p class="state-dark-text">Opening <code>index.html</code> directly via <code>file://</code> blocks reading <code>students.json</code>. Host it on GitHub Pages or run a local server (for example <code>python -m http.server</code>).</p>`
+          : `<p class="state-dark-text">${escapeHtml(message)}</p>`;
+
+        resultArea.innerHTML = `
+          <div class="state-card" role="alert">
+            <div class="seal-badge" style="margin:0 auto 14px;color:var(--gold-bright);background:rgba(198,162,76,0.12);border:2px solid rgba(198,162,76,0.35);">
+              ${ICONS.shieldAlert}
+            </div>
+            <h2 class="state-dark-heading">Unable to Load Registry</h2>
+            ${extraHint}
+            <button type="button" class="action-btn action-btn-primary" id="retryBtn" style="background:linear-gradient(135deg,#e0c377,#c6a24c);color:#151412;border-color:transparent;">
+              Try Again
+            </button>
+          </div>
+        `;
+        document.getElementById("retryBtn").addEventListener("click", () => {
+          const val = certInput.value.trim();
+          if (val) runSearch(val, { updateHistory: false });
+          else {
+            loadStudents().then(showIdle).catch((err) => showError(err.message));
+          }
+        });
+      }
+
+      function showNotFound(query) {
+        setDocumentTitle("Certificate Not Found");
+        resultArea.innerHTML = `
+          <article class="cert-card tone-revoked" role="alert">
+            <div class="cert-inner">
+              <span class="corner corner-tl"></span>
+              <span class="corner corner-tr"></span>
+              <span class="corner corner-bl"></span>
+              <span class="corner corner-br"></span>
+              <div class="cert-content status-hero" style="margin-bottom:0;">
+                <div class="seal-badge">${ICONS.searchX}</div>
+                <div class="status-chips">
+                  <span class="status-pill status-pill-primary">${ICONS.shieldX} Not Found</span>
+                </div>
+                <h2 class="status-heading">Certificate Not Found</h2>
+                <span class="not-found-query">${escapeHtml(query)}</span>
+                <p class="status-desc">
+                  No matching certificate was found in the official Rakhi's Makeover registry.
+                  Please check the Certificate ID carefully (for example, <strong>RM-2026-001</strong>) and try again.
+                </p>
+                <div style="margin-top:14px;">
+                  <button type="button" class="action-btn action-btn-primary" id="resetSearchBtn">
+                    ${ICONS.arrowLeft} Try Another Search
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+        document.getElementById("resetSearchBtn").addEventListener("click", () => {
+          resetPortal();
+          certInput.focus();
+        });
+      }
+
+      function showMatches(query, matches) {
+        setDocumentTitle("Search Results");
+        const itemsHtml = matches.map((student) => {
+          const meta = getStatusMeta(student);
+          return `
+            <li>
+              <button type="button" class="match-item-btn" data-cert-id="${escapeHtml(student.id)}">
+                <div class="match-meta">
+                  <span class="match-name">${escapeHtml(student.name || "Unnamed Student")}</span>
+                  <span class="match-sub">${escapeHtml(student.course_name || "Course record")} &middot; ${escapeHtml(meta.label)}</span>
+                </div>
+                <div class="match-right">
+                  <span class="match-id">${escapeHtml(student.id)}</span>
+                  <span class="match-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
+                </div>
+              </button>
+            </li>
+          `;
+        }).join("");
+
+        resultArea.innerHTML = `
+          <div class="matches-card">
+            <div class="matches-header">
+              <h2 class="matches-title">Matching Records for “${escapeHtml(query)}”</h2>
+              <span class="matches-count">${matches.length} found</span>
+            </div>
+            <ul class="matches-list">${itemsHtml}</ul>
+          </div>
+        `;
+
+        resultArea.querySelectorAll(".match-item-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-cert-id");
+            const found = matches.find((s) => s.id === id);
+            if (found) {
+              certInput.value = found.id;
+              syncClearBtn();
+              updateUrl(found.id, "push");
+              renderCertificate(found);
+            }
+          });
+        });
+      }
+
+      function renderCertificate(student) {
+        const meta = getStatusMeta(student);
+        setDocumentTitle((student.name ? student.name + " (" + student.id + ")" : student.id));
+
+        const certDateRaw = getCertDateRaw(student);
+        const certDateFormatted = formatDate(certDateRaw);
+        const certDateText = certDateFormatted || "Not specified";
+        const certDateMuted = !certDateFormatted;
+        const durationText = student.duration && String(student.duration).trim()
+          ? String(student.duration).trim()
+          : "Not specified";
+        const durationMuted = !(student.duration && String(student.duration).trim());
+
+        const directUrl = buildDirectUrl(student.id);
+        const checkedDate = new Date().toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+
+        const statusValueClass =
+          meta.tone === "verified" ? "is-verified" :
+          meta.tone === "pending" ? "is-pending" :
+          meta.tone === "revoked" ? "is-revoked" : "";
+
+        const registryChip = meta.showRegistryChip
+          ? `<span class="status-pill status-pill-registry">${ICONS.shieldCheck} Official Registry Match</span>`
+          : "";
+
+        resultArea.innerHTML = `
+          <article class="cert-card tone-${meta.tone}">
+            <div class="cert-inner">
+              <span class="corner corner-tl"></span>
+              <span class="corner corner-tr"></span>
+              <span class="corner corner-bl"></span>
+              <span class="corner corner-br"></span>
+              <img class="cert-watermark" src="${escapeHtml(WATERMARK_URL)}" alt="" aria-hidden="true" />
+
+              <div class="cert-content">
+                <div class="status-hero">
+                  <div class="seal-badge">${meta.sealIcon}</div>
+                  <div class="status-chips">
+                    <span class="status-pill status-pill-primary">${meta.pillIcon} ${escapeHtml(meta.pill)}</span>
+                    ${registryChip}
+                  </div>
+                  <h2 class="status-heading">${escapeHtml(meta.heading)}</h2>
+                  <p class="status-desc">${escapeHtml(meta.description)}</p>
+                </div>
+
+                <div class="ornament-rule" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                    <path d="M6 0L7.8 4.2L12 6L7.8 7.8L6 12L4.2 7.8L0 6L4.2 4.2L6 0Z" />
+                  </svg>
+                </div>
+
+                <div class="recipient-block">
+                  <p class="recipient-label">${escapeHtml(meta.recipientLabel)}</p>
+                  <h3 class="recipient-name">${escapeHtml(student.name || "Unnamed Student")}</h3>
+                  <span class="cert-id-badge">
+                    ${ICONS.idCard}
+                    <span>${escapeHtml(student.id)}</span>
+                  </span>
+                </div>
+
+                <div class="ornament-rule" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+                    <path d="M6 0L7.8 4.2L12 6L7.8 7.8L6 12L4.2 7.8L0 6L4.2 4.2L6 0Z" />
+                  </svg>
+                </div>
+
+                <dl class="details-grid">
+                  <div class="detail-item span-full">
+                    <div class="detail-icon">${ICONS.graduationCap}</div>
+                    <div class="detail-body">
+                      <dt class="detail-label">Course Name</dt>
+                      <dd class="detail-value">${escapeHtml(student.course_name || "Not specified")}</dd>
+                    </div>
+                  </div>
+
+                  <div class="detail-item">
+                    <div class="detail-icon">${meta.detailIcon}</div>
+                    <div class="detail-body">
+                      <dt class="detail-label">Certificate Status</dt>
+                      <dd class="detail-value ${statusValueClass}">${escapeHtml(meta.label)}</dd>
+                    </div>
+                  </div>
+
+                  <div class="detail-item">
+                    <div class="detail-icon">${ICONS.clock}</div>
+                    <div class="detail-body">
+                      <dt class="detail-label">Duration</dt>
+                      <dd class="detail-value ${durationMuted ? "is-muted" : ""}">${escapeHtml(durationText)}</dd>
+                    </div>
+                  </div>
+
+                  <div class="detail-item">
+                    <div class="detail-icon">${ICONS.calendarCheck}</div>
+                    <div class="detail-body">
+                      <dt class="detail-label">Certification Date</dt>
+                      <dd class="detail-value ${certDateMuted ? "is-muted" : ""}">${escapeHtml(certDateText)}</dd>
+                    </div>
+                  </div>
+
+                  <div class="detail-item">
+                    <div class="detail-icon">${ICONS.award}</div>
+                    <div class="detail-body">
+                      <dt class="detail-label">Issuing Academy</dt>
+                      <dd class="detail-value">Rakhi's Makeover</dd>
+                    </div>
+                  </div>
+                </dl>
+
+                <div class="share-bar">
+                  <div class="share-url-wrap">
+                    ${ICONS.link}
+                    <span class="share-url-text" title="${escapeHtml(directUrl)}">${escapeHtml(directUrl)}</span>
+                  </div>
+                  <button type="button" class="copy-link-btn" id="copyLinkBtn" data-url="${escapeHtml(directUrl)}">
+                    ${ICONS.copy}
+                    <span>Copy Link</span>
+                  </button>
+                </div>
+
+                <div class="cert-footer">
+                  <span class="checked-note">
+                    ${ICONS.shieldCheck}
+                    ${meta.tone === "verified" ? "Verified on" : "Checked on"} ${escapeHtml(checkedDate)}
+                  </span>
+                  <div class="card-actions">
+                    <button type="button" class="action-btn action-btn-secondary" id="verifyAnotherBtn">
+                      ${ICONS.arrowLeft}
+                      Verify Another
+                    </button>
+                    <button type="button" class="action-btn action-btn-primary" id="printBtn">
+                      ${ICONS.printer}
+                      Print
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+
+        const copyBtn = document.getElementById("copyLinkBtn");
+        let copyResetTimer = null;
+        copyBtn.addEventListener("click", async () => {
+          const urlToCopy = copyBtn.getAttribute("data-url");
+          let ok = false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(urlToCopy);
+              ok = true;
+            } catch (_) {}
+          }
+          if (!ok) {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = urlToCopy;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              ok = document.execCommand("copy");
+              ta.remove();
+            } catch (_) {}
+          }
+          if (ok) {
+            copyBtn.classList.add("is-copied");
+            copyBtn.innerHTML = `${ICONS.check}<span>Copied!</span>`;
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => {
+              copyBtn.classList.remove("is-copied");
+              copyBtn.innerHTML = `${ICONS.copy}<span>Copy Link</span>`;
+            }, 2200);
+          }
+        });
+
+        document.getElementById("verifyAnotherBtn").addEventListener("click", () => {
+          resetPortal();
+          certInput.focus();
+        });
+
+        document.getElementById("printBtn").addEventListener("click", () => {
+          window.print();
+        });
+      }
+
+      async function runSearch(rawQuery, options = { updateHistory: true, fromRoute: false }) {
+        const query = String(rawQuery ?? "").trim();
+        if (!query) {
+          resetPortal();
+          return;
+        }
+
+        certInput.value = query;
+        syncClearBtn();
+        showLoading();
+
+        let students;
+        try {
+          students = await loadStudents();
+        } catch (err) {
+          showError("Could not reach students.json (" + (err && err.message ? err.message : "network error") + "). Please try again.");
+          return;
+        }
+
+        const normalized = normalizeId(query);
+        const exactMatch = students.find((s) => normalizeId(s.id) === normalized);
+
+        if (exactMatch) {
+          if (options.updateHistory) {
+            updateUrl(exactMatch.id, "push");
+          }
+          renderCertificate(exactMatch);
+          return;
+        }
+
+        // Only allow name search for non-ID queries so typo/fake IDs (e.g. RM-20206-001)
+        // cleanly report "Certificate Not Found".
+        const looksLikeCertId = /^RM-/i.test(query) || /\d{3,}/.test(query);
+        if (!options.fromRoute && !looksLikeCertId && query.length >= 2) {
+          const lower = query.toLowerCase();
+          const nameMatches = students.filter((s) =>
+            String(s.name || "").toLowerCase().includes(lower)
+          );
+          if (nameMatches.length === 1) {
+            certInput.value = nameMatches[0].id;
+            syncClearBtn();
+            if (options.updateHistory) updateUrl(nameMatches[0].id, "push");
+            renderCertificate(nameMatches[0]);
+            return;
+          }
+          if (nameMatches.length > 1) {
+            if (options.updateHistory) updateUrl("", "push");
+            showMatches(query, nameMatches);
+            return;
+          }
+        }
+
+        if (options.updateHistory) {
+          updateUrl(query, "push");
+        }
+        showNotFound(query);
+      }
+
+      function resetPortal() {
+        certInput.value = "";
+        syncClearBtn();
+        updateUrl("", "push");
+        showIdle();
+      }
+
+      // Event listeners
+      certInput.addEventListener("input", syncClearBtn);
+
+      clearBtn.addEventListener("click", () => {
+        resetPortal();
+        certInput.focus();
+      });
+
+      searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        runSearch(certInput.value, { updateHistory: true, fromRoute: false });
+      });
+
+      brandHome.addEventListener("click", (event) => {
+        event.preventDefault();
+        resetPortal();
+      });
+
+      window.addEventListener("popstate", () => {
+        const route = extractRouteCert();
+        if (route.cert) {
+          runSearch(route.cert, { updateHistory: false, fromRoute: route.source === "path" });
+        } else {
+          certInput.value = "";
+          syncClearBtn();
+          showIdle();
+        }
+      });
+
+      // Boot: preload data and check if opened via ?id=RM-2026-001 or direct path /RM-2026-001
+      const initialRoute = extractRouteCert();
+      if (initialRoute.cert) {
+        runSearch(initialRoute.cert, {
+          updateHistory: false,
+          fromRoute: initialRoute.source === "path"
+        });
+      } else {
+        loadStudents().catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

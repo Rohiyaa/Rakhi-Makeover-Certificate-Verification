@@ -1,0 +1,39 @@
+{
+  "students": [
+    {
+      "id": "RM-2026-001",
+      "name": "Janki Samant",
+      "course_name": "15-Day Makeup Course",
+      "duration": "15 days",
+      "certification date": "30-12-2026"
+    },
+    {
+      "id": "RM-2026-002",
+      "name": "Vaishali Bohra",
+      "course_name": "Professional Beauty & Makeup Course",
+      "duration": "1 Year",
+      "certification date": "30-12-2026"
+    },
+    {
+      "id": "RM-2026-003",
+      "name": "Tanuja Kholiya",
+      "course_name": "Professional Beauty & Makeup Course",
+      "duration": "1 Year",
+      "certification date": "30-12-2026"
+    },
+    {
+      "id": "RM-2026-004",
+      "name": "Payal Dhami",
+      "course_name": "Professional Beauty & Makeup Course",
+      "duration": "1 Year",
+      "certification date": "30-12-2026"
+    },
+    {
+      "id": "RM-2026-005",
+      "name": "Bhawna Pipliya",
+      "course_name": "Professional Beauty Course",
+      "duration": "1 Year",
+      "certification date": "30-12-2026"
+    }
+  ]
+}
