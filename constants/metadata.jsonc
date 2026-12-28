@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "dpi": 150,
+    "scale_px_per_pt": 2.0833,
+    "page_size_pt": {
+      "width": 1728.0,
+      "height": 1296.0
+    },
+    "page_size_px": {
+      "width": 3600,
+      "height": 2700
+    }
+  },
+  "Name": {
+    "font": "ITCBenguiat",
+    "font_size": 87.5,
+    // Derived from CERTIFICATE text block px=(650, 578, 2197, 796): 2197 - 650 = 1547.
+    // Used as a visual max-width cap rather than a strict pixel-bounds measurement of the name slot.
+    "max_width_px": 1547,
+    "rect_px": {
+      "x1": 1197,
+      "y1": 1090,
+      "x2": 1795,
+      "y2": 1273
+    },
+    // Center calculated as: x = x1 + (x2 - x1) / 2 = 1496.0, y = y1 + (y2 - y1) / 2 = 1181.5
+    "center_px": {
+      "x": 1496.0,
+      "y": 1181.5
+    },
+    "rect_pt": {
+      "x1": 574.77,
+      "y1": 523.4,
+      "x2": 861.75,
+      "y2": 610.89
+    },
+    // Center calculated as: x = x1 + (x2 - x1) / 2 = 718.26, y = y1 + (y2 - y1) / 2 = 567.145
+    "center_pt": {
+      "x": 718.26,
+      "y": 567.145
+    }
+  },
+  "Date": {
+    "font": "Public Sans",
+    "font_size": 30.2,
+    "rect_px": {
+      "x1": 514,
+      "y1": 2334,
+      "x2": 852,
+      "y2": 2408,
+      "width": 338,
+      "height": 74
+    },
+    "rect_pt": {
+      "x1": 246.7,
+      "y1": 1120.25,
+      "x2": 408.75,
+      "y2": 1155.69,
+      "width": 162.05,
+      "height": 35.44
+    }
+  },
+  "QR": {
+    "rect_px": {
+      "x1": 2662,
+      "y1": 2017,
+      "x2": 3122,
+      "y2": 2552,
+      "width": 460,
+      "height": 535
+    },
+    "rect_pt": {
+      "x1": 1277.76,
+      "y1": 968.26,
+      "x2": 1498.34,
+      "y2": 1224.74,
+      "width": 220.58,
+      "height": 256.48
+    }
+  }
+}
