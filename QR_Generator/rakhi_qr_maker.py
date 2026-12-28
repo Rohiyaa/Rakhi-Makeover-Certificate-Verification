@@ -16,7 +16,7 @@ def make_brand_qr(
     box_size: int = 16,
     border: int = 4,
     qr_color_hex: str = "#c69c53",
-    bg_color_hex: str = "#161616",          # Charcoal background
+    bg_color_hex: str = "#2e2e2e",          # Charcoal background
     logo_ratio: float = 0.19,
 ) -> Path:
     qr_rgb = hex_to_rgb(qr_color_hex)
